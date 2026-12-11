@@ -1,0 +1,133 @@
+{
+  "variant": 27,
+  "kind": "two_discs",
+  "factor": "resize_bilinear_to_nearest",
+  "generator": {
+    "name": "base_3000",
+    "training_seed": 101,
+    "steps": 3000,
+    "code_sha256": "88b6083ffa28bd26ce2c6f4e9c142babae7398eb89185636aaa3207dfe7f396b",
+    "generated_pool_sha256": "89890be0f705be93e8892759ca7a48c291ab38df88a2469980dcb7f82ccd8aad"
+  },
+  "inception": {
+    "file": "pt_inception-2015-12-05-6726825d.pth",
+    "url": "https://github.com/mseitzer/pytorch-fid/releases/download/fid_weights/pt_inception-2015-12-05-6726825d.pth",
+    "sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "feature_dim": 2048
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "paired_pool_size": 1024,
+  "config": {
+    "A": {
+      "model": "base_3000",
+      "n": 1000,
+      "n_real": 1000,
+      "resize": "bilinear",
+      "ref": "train"
+    },
+    "B": {
+      "model": "base_3000",
+      "n": 1000,
+      "n_real": 1000,
+      "resize": "nearest",
+      "ref": "train"
+    }
+  },
+  "device": "cpu",
+  "feature_dtype": "float32",
+  "statistics_dtype": "float64",
+  "packages": {
+    "torch": "2.4.1+cpu",
+    "torchvision": "0.19.1+cpu",
+    "pytorch-fid": "0.3.0",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "pillow": "11.1.0"
+  },
+  "engee": "26.11.2-H2",
+  "julia": "1.12.6",
+  "python": "3.11.11",
+  "torch_threads": 3,
+  "blas_threads": 2,
+  "input_sha256": {
+    "journal_before_run.md": "502089f2d69cecb6805eadedb77c5e252f38445c4f6effb9e24282ec57caaec3",
+    "lr13_variant27.py": "b34b32b1a5e3c7a75a6bc0f0432d3fed637283a547ff5d018251dc48913465c1",
+    "run_v27.sh": "d169d835f17187a5d4853384994ae646976ab7775b9eac30e8e4c4839947c7a7",
+    "run13.py": "23be9c82c853729159bd4a8ef775d503352f6dfcc18bd37e9b2dcba196920e2a",
+    "lab07_lib.py": "d84b83a878f55e95289d76a788dc9fa84d3249d0d33aa719d9db8d6792fd2698",
+    "lab11_lib.py": "88b6083ffa28bd26ce2c6f4e9c142babae7398eb89185636aaa3207dfe7f396b",
+    "lab13_lib.py": "c858de76c66fcec46e337f3d2a6d1331b6cf5dc3ad6e76fd9615ab5afe260acf",
+    "gen13_two_discs.npz": "89890be0f705be93e8892759ca7a48c291ab38df88a2469980dcb7f82ccd8aad",
+    "feat13_two_discs.npz": "49018270289bb0d674bf36026c9dc372d16f86f13c9ea63d7c2e3aae79b83aa1"
+  },
+  "tolerances": {
+    "fid_relative": 0.1,
+    "fid_inf_relative": 0.1,
+    "kid_absolute": 3,
+    "time_relative": 0.2
+  },
+  "files": {
+    "environment.txt": {
+      "bytes": 514,
+      "sha256": "342359b4d0e802d31555f0c1ea812fb0c3c22dcb339b7cff8b02eb77c354ebdf"
+    },
+    "err_v27.txt": {
+      "bytes": 2102,
+      "sha256": "50ac5e0440e98767d2fc8adcd898a13d11c5ef65190c5758f61de015f7e39d69"
+    },
+    "log13_c4.txt": {
+      "bytes": 71,
+      "sha256": "6e984fd935957867cd6f0ffc5ef83750abaaaa81f61f12e83612706912b1375c"
+    },
+    "LR13_27.ngscript": {
+      "bytes": 5020,
+      "sha256": "746a401fa257b6243ce89eebc25f326a2b466b19fead07fb460c6b6e8dd7203b"
+    },
+    "main/A_ckpt.png": {
+      "bytes": 245806,
+      "sha256": "982825b787ae0590e00bfef13bc7bb4e04b007e2fe6a92672c3b7643cb6d0919"
+    },
+    "main/B_ckpt.png": {
+      "bytes": 108548,
+      "sha256": "9ae1af1132909f9cd21d715017a9ef87b520a87fd80fb84ffbf081b23e1fcd50"
+    },
+    "main/results_v27.json": {
+      "bytes": 6815,
+      "sha256": "f2622cf652472638c57ea1efe58d7260931a40d7b95d9ec37981055268e25353"
+    },
+    "out_v27.txt": {
+      "bytes": 6999,
+      "sha256": "6fc7fc84ed1fd23f560d196850ca3e90580c5a45b81f6c5c93fcb122d586f617"
+    },
+    "pip.log": {
+      "bytes": 1756,
+      "sha256": "96efde00ac9a1bf537747a8cfb1e370c99c38ee3183306c713b4b517acef1cda"
+    },
+    "repeat/A_ckpt.png": {
+      "bytes": 245806,
+      "sha256": "982825b787ae0590e00bfef13bc7bb4e04b007e2fe6a92672c3b7643cb6d0919"
+    },
+    "repeat/B_ckpt.png": {
+      "bytes": 108548,
+      "sha256": "9ae1af1132909f9cd21d715017a9ef87b520a87fd80fb84ffbf081b23e1fcd50"
+    },
+    "repeat/results_v27.json": {
+      "bytes": 6812,
+      "sha256": "eb5804e201694eac376551cc279650ef51b3d4f5aa76eb37778b724939893441"
+    },
+    "start_v27.txt": {
+      "bytes": 617,
+      "sha256": "1f8f50e8931d96b6295d8887db1202785569ce620266d47358b33edbe907bfb5"
+    },
+    "status_v27.txt": {
+      "bytes": 39,
+      "sha256": "32ec4dfe4a93ec1ea6a4625af16c51beba5faae8305e54928fd056473209f133"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torchvision'
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torchvision==0.19.1+cpu
+  Downloading torchvision-0.19.1%2Bcpu-cp311-cp311-linux_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 18.2 MB/s  0:00:00
+Installing collected packages: torchvision
+Successfully installed torchvision-0.19.1+cpu
+Traceback (most recent call last):
+  File "/opt/python3.11/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/opt/python3.11/lib/python3.11/importlib/metadata/__init__.py", line 1009, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.11/lib/python3.11/importlib/metadata/__init__.py", line 982, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.11/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for pytorch-fid
+Collecting pytorch-fid==0.3.0
+  Downloading pytorch_fid-0.3.0-py3-none-any.whl.metadata (5.3 kB)
+Downloading pytorch_fid-0.3.0-py3-none-any.whl (15 kB)
+Installing collected packages: pytorch-fid
+Successfully installed pytorch-fid-0.3.0

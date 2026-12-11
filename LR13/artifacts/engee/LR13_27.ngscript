@@ -1,0 +1,118 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "kernelspec": {
+      "display_name": "IJulia 1.9.3",
+      "language": "julia",
+      "name": "ijulia-1.9"
+    },
+    "language_info": {
+      "file_extension": ".jl",
+      "name": "julia",
+      "version": "1.9.3"
+    },
+    "engee": {}
+  },
+  "cells": [
+    {
+      "id": "lr13-v27-1",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Среда и фоновый запуск\n",
+        "using Dates\n",
+        "W = \"/user/Котов_Дэвид_Арсенович/LR13\"\n",
+        "PY = \"/user/.user_venvs/py3.11/bin/python3\"\n",
+        "ENGEE_VERSION = \"26.11.2-H2\"\n",
+        "files = (\"journal_before_run.md\", \"lr13_variant27.py\", \"run_v27.sh\", \"run13.py\",\n",
+        "         \"lab07_lib.py\", \"lab11_lib.py\", \"lab13_lib.py\")\n",
+        "for file in files\n",
+        "    isfile(joinpath(W, file)) || error(\"Отсутствует \" * file)\n",
+        "end\n",
+        "isfile(PY) || error(\"Интерпретатор Python недоступен: \" * PY)\n",
+        "launcher = raw\"\"\"\n",
+        "set -eu\n",
+        "cd \"$1\"\n",
+        "command -v setsid >/dev/null\n",
+        "command -v nohup >/dev/null\n",
+        "command -v flock >/dev/null\n",
+        "setsid nohup flock -n .run.lock sh run_v27.sh \"$2\" \"$3\" \"$4\" >> out_v27.txt 2>> err_v27.txt < /dev/null &\n",
+        "printf 'Запрос на фоновый запуск. PID %s\\n' \"$!\"\n",
+        "\"\"\"\n",
+        "message = read(`sh -c $launcher lr13 $W $PY $ENGEE_VERSION $(string(VERSION))`, String)\n",
+        "start_info = \"UTC $(now(UTC)) | Julia $VERSION | Engee $ENGEE_VERSION\\n\"\n",
+        "start_info * message * \"Состояние и прогресс — во второй ячейке.\"\n"
+      ]
+    },
+    {
+      "id": "lr13-v27-2",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Ход расчёта\n",
+        "W = \"/user/Котов_Дэвид_Арсенович/LR13\"\n",
+        "function progress13(folder)\n",
+        "    lines = String[]\n",
+        "    for (name, count) in ((\"status_v27.txt\", 1), (\"log13_c4.txt\", 3), (\"out_v27.txt\", 8), (\"err_v27.txt\", 5))\n",
+        "        path = joinpath(folder, name)\n",
+        "        if isfile(path)\n",
+        "            log = readlines(path)\n",
+        "            push!(lines, name * \"\\n\" * join(last(log, min(count, length(log))), \"\\n\"))\n",
+        "        end\n",
+        "    end\n",
+        "    isempty(lines) ? \"Журнал пока не создан.\" : join(lines, \"\\n\\n\")\n",
+        "end\n",
+        "progress13(W)\n"
+      ]
+    },
+    {
+      "id": "lr13-v27-3",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Образцы и архив результатов\n",
+        "using Images\n",
+        "W = \"/user/Котов_Дэвид_Арсенович/LR13\"\n",
+        "PY = \"/user/.user_venvs/py3.11/bin/python3\"\n",
+        "pack = \"\"\"\n",
+        "import json\n",
+        "from pathlib import Path\n",
+        "from zipfile import ZIP_DEFLATED, ZipFile\n",
+        "\n",
+        "files = [Path(n) for n in ('start_v27.txt', 'status_v27.txt', 'environment.txt',\n",
+        "                          'out_v27.txt', 'err_v27.txt', 'pip.log', 'log13_c4.txt')]\n",
+        "results = []\n",
+        "for folder in ('main', 'repeat'):\n",
+        "    path = Path(folder)\n",
+        "    result = json.loads((path/'results_v27.json').read_text(encoding='utf-8'))\n",
+        "    assert result['variant'] == 27 and result['seeds'] == [101, 102, 103, 104, 105]\n",
+        "    assert all(len(result['per_seed'][mode]) == 5 for mode in 'AB')\n",
+        "    results.append(result)\n",
+        "    files.extend(path/n for n in ('results_v27.json', 'A_ckpt.png', 'B_ckpt.png'))\n",
+        "assert results[0]['sha256'] == results[1]['sha256'], 'Исходники или пулы двух расчётов отличаются.'\n",
+        "tmp = Path('LR13_results.tmp')\n",
+        "with ZipFile(tmp, 'w', ZIP_DEFLATED) as archive:\n",
+        "    for path in files:\n",
+        "        archive.write(path)\n",
+        "tmp.replace('LR13_results.zip')\n",
+        "print('LR13_results.zip')\n",
+        "\"\"\"\n",
+        "status_path = joinpath(W, \"status_v27.txt\")\n",
+        "if isfile(status_path) && startswith(read(status_path, String), \"Готово\")\n",
+        "    zip_status = read(Cmd(`$PY -c $pack`; dir=W), String)\n",
+        "    display(vcat(load(joinpath(W,\"main\",\"A_ckpt.png\")), load(joinpath(W,\"main\",\"B_ckpt.png\"))))\n",
+        "    strip(zip_status)\n",
+        "else\n",
+        "    \"Дождись строки «Готово» во второй ячейке.\"\n",
+        "end\n"
+      ]
+    }
+  ]
+}
