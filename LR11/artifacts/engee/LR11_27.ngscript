@@ -1,0 +1,83 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "kernelspec": {
+      "display_name": "IJulia 1.9.3",
+      "language": "julia",
+      "name": "ijulia-1.9"
+    },
+    "language_info": {
+      "file_extension": ".jl",
+      "name": "julia",
+      "version": "1.9.3"
+    },
+    "engee": {}
+  },
+  "cells": [
+    {
+      "id": "lr11-v27-1",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Среда\n",
+        "using Dates, SHA\n",
+        "W = \"/user/Котов_Дэвид_Арсенович/LR11\"\n",
+        "PY = \"/user/.user_venvs/py3.11/bin/python3\"\n",
+        "ENGEE_VERSION = \"указать версию сеанса\"\n",
+        "println(\"UTC \", now(UTC), \" | Julia \", VERSION, \" | Engee \", ENGEE_VERSION)\n",
+        "println(\"Ядер \", Sys.CPU_THREADS, \" | ОЗУ, ГиБ \", Sys.total_memory() / 2^30)\n",
+        "for f in [\"lab07_lib.py\", \"lab11_lib.py\", \"demo_gan.py\", \"lr11_variant27.py\"]\n",
+        "    println(f, \"  \", bytes2hex(open(sha256, joinpath(W, f))))\n",
+        "end\n",
+        "run(`$PY -c \"import torch, numpy, PIL; print(torch.__version__, numpy.__version__, PIL.__version__)\"`)\n"
+      ]
+    },
+    {
+      "id": "lr11-v27-2",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Наблюдение за обучением на seed 101\n",
+        "demo = mkpath(joinpath(W, \"demo\"))\n",
+        "if !all(f -> isfile(joinpath(demo, f)), vcat([\"demo11.json\", \"demo11_fmt.txt\"], [\"demo11_$(m)_$(n).png\" for m in [\"A\",\"B\"] for n in [100,300,700,1500]]))\n",
+        "    cmd = addenv(Cmd(`$PY -u ../demo_gan.py 11 27`; dir=demo), \"LAB_THREADS\"=>\"1\", \"CUDA_VISIBLE_DEVICES\"=>\"\")\n",
+        "    run(pipeline(cmd, stdin=devnull, stdout=joinpath(demo,\"out_demo.txt\"), stderr=joinpath(demo,\"err_demo.txt\")))\n",
+        "end\n",
+        "print(read(joinpath(demo, \"demo11_fmt.txt\"), String))\n"
+      ]
+    },
+    {
+      "id": "lr11-v27-3",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Основная серия\n",
+        "if !isfile(joinpath(W, \"results_v27.json\"))\n",
+        "    cmd = addenv(Cmd(`$PY -u lr11_variant27.py`; dir=W), \"LAB_THREADS\"=>\"1\", \"CUDA_VISIBLE_DEVICES\"=>\"\",\n",
+        "                 \"LR11_JULIA\"=>string(VERSION), \"LR11_ENGEE\"=>ENGEE_VERSION)\n",
+        "    run(pipeline(cmd, stdin=devnull, stdout=joinpath(W,\"out_v27.txt\"), stderr=joinpath(W,\"err_v27.txt\")))\n",
+        "end\n",
+        "print(read(joinpath(W, \"out_v27.txt\"), String))\n"
+      ]
+    },
+    {
+      "id": "lr11-v27-4",
+      "cell_type": "code",
+      "metadata": {},
+      "execution_count": null,
+      "outputs": [],
+      "source": [
+        "# Листы образцов\n",
+        "using Images\n",
+        "display(vcat(load(joinpath(W,\"samples\",\"A_s101.png\")), load(joinpath(W,\"samples\",\"B_s101.png\"))))\n"
+      ]
+    }
+  ]
+}

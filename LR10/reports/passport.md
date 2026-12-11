@@ -52,4 +52,6 @@ SD Turbo используется по Stability AI Community License закре
 | LR10/reports/blind_eval.md | `6a5bb898fb26d92e86a72892019cf9f54133eb280d5de255bd830897f70fd683` |
 | LR10/reports/journal.md | `b8981c2ab0ea7629bc9081eb132aec188040d15efc776a18587f16787e91e942` |
 | LR10/reports/figures/Engee_screenshot_1.png | `3c8a1ec51ad28b59b7da257fccd75d61176e968bba67818c244295639f7aecd1` |
-| LR10/Котов_Дэвид_Арсенович_Вариант_27_ЛР_10.docx | `3993506602a5f3c3bd65b2060dd193bd75e87e0d08f04677f238a8e5e285adca` |
+| LR10/Котов_Дэвид_Арсенович_Вариант_27_ЛР_10.docx | `06153ddfc343932ca69978acf3f2d3e4ccbd6260fa3aed271b51cdb3403b8a1b` |
+
+Архив для проверки — `dist/LR10_variant27_artifacts.zip`.
