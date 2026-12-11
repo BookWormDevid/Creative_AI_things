@@ -1,0 +1,202 @@
+{
+  "variant": 27,
+  "context": 5,
+  "technique": "spectral_norm",
+  "model": {
+    "name": "DCGAN, обучена с нуля",
+    "code_sha256": {
+      "lab07_lib.py": "d84b83a878f55e95289d76a788dc9fa84d3249d0d33aa719d9db8d6792fd2698",
+      "lab11_lib.py": "88b6083ffa28bd26ce2c6f4e9c142babae7398eb89185636aaa3207dfe7f396b",
+      "lab12_lib.py": "917cf8e241f6d565fb730404def628bc694174fd547eccce2fd66046df7158b4",
+      "lr12_variant27.py": "af548601e5e8b615c279266611559f418f2d10ff79cde4c55c723bac3c1e612d"
+    }
+  },
+  "data": {
+    "kind": "two_discs",
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "dataset_seed": 7,
+    "train": 256,
+    "test": 1024,
+    "generated_eval": 1024
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "sample_seed": 7,
+  "dtype": "float32",
+  "configurations": {
+    "A": {
+      "z": 32,
+      "gw": 1.0,
+      "bn": true,
+      "lr_g": 0.0002,
+      "lr_d": 0.001,
+      "beta1": 0.5,
+      "loss": "nonsat",
+      "steps": 1000,
+      "batch": 64,
+      "n_critic": 3,
+      "smooth": 1.0,
+      "noise": 0.0,
+      "sn": false,
+      "gp": 10.0,
+      "drop": 0.0,
+      "n_train": 256
+    },
+    "B": {
+      "z": 32,
+      "gw": 1.0,
+      "bn": true,
+      "lr_g": 0.0002,
+      "lr_d": 0.001,
+      "beta1": 0.5,
+      "loss": "nonsat",
+      "steps": 1000,
+      "batch": 64,
+      "n_critic": 3,
+      "smooth": 1.0,
+      "noise": 0.0,
+      "sn": true,
+      "gp": 10.0,
+      "drop": 0.0,
+      "n_train": 256
+    }
+  },
+  "tolerances": {
+    "nn_psnr": 0.5,
+    "coverage": 0.1,
+    "diversity": 0.05
+  },
+  "execution": {
+    "main": {
+      "date_utc": "2026-12-11T14:39:54.471155+00:00",
+      "python": "3.11.11",
+      "torch": "2.4.1+cpu",
+      "numpy": "2.1.3",
+      "pillow": "11.1.0",
+      "device": "cpu",
+      "threads": 1,
+      "cpu_count": 112,
+      "julia": "1.12.6",
+      "engee": "26.11.2-H2"
+    },
+    "repeat": {
+      "date_utc": "2026-12-11T15:25:09.442190+00:00",
+      "python": "3.11.11",
+      "torch": "2.4.1+cpu",
+      "numpy": "2.1.3",
+      "pillow": "11.1.0",
+      "device": "cpu",
+      "threads": 1,
+      "cpu_count": 112,
+      "julia": "1.12.6",
+      "engee": "26.11.2-H2"
+    }
+  },
+  "files": {
+    "demo/demo12.json": {
+      "bytes": 17656,
+      "sha256": "d4f2228843e3aa90cad80cb956b74993a0c4a06e718a3cb9113b4129e0c3114f"
+    },
+    "demo/demo12_A_100.png": {
+      "bytes": 59440,
+      "sha256": "e10e9f1de0c6a334bb1be2f1bef864b94b94d1f6485432c87b5425dcdc3c3e31"
+    },
+    "demo/demo12_A_1000.png": {
+      "bytes": 53033,
+      "sha256": "6fa0d4f3e52d105aeb8f2a2e60a5b485ff74aa10cf56125042f6cbb021d1ccba"
+    },
+    "demo/demo12_A_300.png": {
+      "bytes": 55655,
+      "sha256": "c788c018235c1548915b60c1c5dd40121eb426b0d33b01ff94b6103d77e5b648"
+    },
+    "demo/demo12_A_700.png": {
+      "bytes": 55616,
+      "sha256": "0c26bd42e5eb9fe1bb46cac9d83c6dbf0cdd6c65743621b0f96151e35911f14d"
+    },
+    "demo/demo12_B_100.png": {
+      "bytes": 58918,
+      "sha256": "ae87e17a4253284e0da3344965f958f333eea158e1c05be841500b2c4f10b19a"
+    },
+    "demo/demo12_B_1000.png": {
+      "bytes": 50853,
+      "sha256": "f6be832eb4e1a0d22ac20e4484af80b5a902590d1074ea0cbc0e4dc06117f745"
+    },
+    "demo/demo12_B_300.png": {
+      "bytes": 52976,
+      "sha256": "20878cd32ff34a955481122c1d0a8a01070eb9fa02635c2a4d9f7a3bd3514d9a"
+    },
+    "demo/demo12_B_700.png": {
+      "bytes": 52461,
+      "sha256": "dc6951e338c44cdf2243af8a20993650b5b29d5fb565b8c853d5c530ed525b50"
+    },
+    "demo/demo12_fmt.txt": {
+      "bytes": 554,
+      "sha256": "a94200365919c608e9cf8a861b5817f34a11a7db00c89b0749882487c93e3082"
+    },
+    "demo/err_demo.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "demo/out_demo.txt": {
+      "bytes": 43,
+      "sha256": "8c44aa4672b9429d3eff00295928e4e136fcad4ecc7a59bc176ed60b9113673f"
+    },
+    "environment.txt": {
+      "bytes": 1110,
+      "sha256": "3ddd63af35664f06732ff64ba091b49f0f4a9c08d6fbfb90137b55a034907310"
+    },
+    "err_main.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "err_repeat.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LR12_27.ngscript": {
+      "bytes": 10394,
+      "sha256": "7c167532b7ceceb6e44b2db8c5b59f158dd27228c120ed7800f206324407cf76"
+    },
+    "main/A_s101.png": {
+      "bytes": 126223,
+      "sha256": "57726b1b3ce5ffa658c9d57eae5a86a266ed00aaa96fbc9a677007dbeb168fe4"
+    },
+    "main/B_s101.png": {
+      "bytes": 121919,
+      "sha256": "7a825640d937ebc483e72414aaefe94507ea7552e3060e8bbd71570882b4f02c"
+    },
+    "main/results_v27.json": {
+      "bytes": 84740,
+      "sha256": "57802e70dd701ccce1ec31c5510bec44c1a3873a747a1e764b9f2df422cc3c11"
+    },
+    "out_main.txt": {
+      "bytes": 1934,
+      "sha256": "4c4cee5098b616313827fcee5574fb4eb49247ba391955b9258b3d4cfbd46cb2"
+    },
+    "out_repeat.txt": {
+      "bytes": 1935,
+      "sha256": "73f46aa2043f3e26bcb66d12239296f682159a20bb30fba8e228bb66c221db98"
+    },
+    "repeat/A_s101.png": {
+      "bytes": 126223,
+      "sha256": "57726b1b3ce5ffa658c9d57eae5a86a266ed00aaa96fbc9a677007dbeb168fe4"
+    },
+    "repeat/B_s101.png": {
+      "bytes": 121919,
+      "sha256": "7a825640d937ebc483e72414aaefe94507ea7552e3060e8bbd71570882b4f02c"
+    },
+    "repeat/results_v27.json": {
+      "bytes": 84742,
+      "sha256": "8e5fcecd01a8f25fdd99b4d26d82412ec7df97c7422a93355333383eb94acb4f"
+    }
+  }
+}

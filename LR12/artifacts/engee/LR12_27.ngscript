@@ -1,0 +1,191 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "kernelspec": {
+      "display_name": "IJulia 1.9.3",
+      "language": "julia",
+      "name": "ijulia-1.9"
+    },
+    "language_info": {
+      "file_extension": ".jl",
+      "name": "julia",
+      "version": "1.9.3"
+    },
+    "engee": {}
+  },
+  "cells": [
+    {
+      "id": "lr12-v27-1",
+      "cell_type": "code",
+      "source": [
+        "# Среда\nusing Dates, SHA\nW = \"/user/Котов_Дэвид_Арсенович/LR12\"\nPY = \"/user/.user_venvs/py3.11/bin/python3\"\nENGEE_VERSION = \"26.11.2-H2\"\nchecks = [\n    (\"lr12_variant27.py\", \"af548601e5e8b615c279266611559f418f2d10ff79cde4c55c723bac3c1e612d\"),\n    (\"lab07_lib.py\", \"d84b83a878f55e95289d76a788dc9fa84d3249d0d33aa719d9db8d6792fd2698\"),\n    (\"lab11_lib.py\", \"88b6083ffa28bd26ce2c6f4e9c142babae7398eb89185636aaa3207dfe7f396b\"),\n    (\"lab12_lib.py\", \"917cf8e241f6d565fb730404def628bc694174fd547eccce2fd66046df7158b4\"),\n    (\"demo_gan.py\", \"f91864ac04208291d274eee14217f5d89291030cbc864eb73b5b0f2467535fe5\"),\n]\nprobe = \"\"\"\nimport sys, torch, numpy, PIL, lab12_lib\nkind, a, b = lab12_lib.variant_settings(27)\nprint(f'Python {sys.version.split()[0]} | torch {torch.__version__} | NumPy {numpy.__version__} | Pillow {PIL.__version__}')\nprint(f'{lab12_lib.DEVICE} | потоки PyTorch {torch.get_num_threads()} | набор {kind}')\nprint('A =', a)\nprint('B =', b)\n\"\"\"\ncmd = addenv(Cmd(`$PY -c $probe`; dir=W), \"LAB_THREADS\"=>\"1\", \"CUDA_VISIBLE_DEVICES\"=>\"\")\nenv_log = joinpath(W, \"environment.txt\")\nopen(env_log, \"w\") do io\n    println(io, \"UTC \", now(UTC), \" | Julia \", VERSION, \" | Engee \", ENGEE_VERSION)\n    println(io, \"Ядер \", Sys.CPU_THREADS, \" | ОЗУ, ГиБ \", Sys.total_memory() / 2^30)\n    try\n        for (f, expected) in checks\n            actual = bytes2hex(open(sha256, joinpath(W, f)))\n            println(io, f, \"  \", actual)\n            actual == expected || error(\"SHA-256 не совпадает. Проверьте файл \" * f)\n        end\n        flush(io)\n        run(pipeline(cmd, stdout=io, stderr=io))\n        seekend(io)\n        println(io, \"Проверка среды завершена.\")\n    catch err\n        seekend(io)\n        println(io, \"Ошибка проверки среды: \", sprint(showerror, err))\n        rethrow()\n    end\nend\nread(env_log, String)\n"
+      ],
+      "execution_count": 0,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "\"UTC 2026-12-11T15:25:01.339 | Julia 1.12.6 | Engee 26.11.2-H2\\nЯдер 112 | ОЗУ, ГиБ 16.0\\nlr12_variant27.py  af548601e5e8b615c279266611559f418f2d10ff79cde4c55c723bac3c1e612d\\nlab07_lib.py  d84b83a878f55e95289d76a788dc9fa84d3249d0d33aa719d9db8d6792fd2698\\nlab11_lib.py  88b6083ffa\"\u001b[93m\u001b[1m ⋯ 531 bytes ⋯ \u001b[22m\u001b[39m\" 0.0, 'n_train': 256}\\nB = {'z': 32, 'gw': 1.0, 'bn': True, 'lr_g': 0.0002, 'lr_d': 0.001, 'beta1': 0.5, 'loss': 'nonsat', 'steps': 1000, 'batch': 64, 'n_critic': 3, 'smooth': 1.0, 'noise': 0.0, 'sn': True, 'gp': 10.0, 'drop': 0.0, 'n_train': 256}\\nПроверка среды завершена.\\n\""
+          },
+          "metadata": {},
+          "execution_count": 1
+        }
+      ],
+      "metadata": {
+        "name": "Section name",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": true,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lr12-v27-2",
+      "cell_type": "code",
+      "source": [
+        "# Наблюдение за обучением на seed 101\ndemo = mkpath(joinpath(W, \"demo\"))\nif !all(f -> isfile(joinpath(demo, f)), vcat([\"demo12.json\", \"demo12_fmt.txt\"], [\"demo12_$(m)_$(n).png\" for m in [\"A\",\"B\"] for n in [100,300,700,1000]]))\n    cmd = addenv(Cmd(`$PY -u ../demo_gan.py 12 27`; dir=demo), \"LAB_THREADS\"=>\"1\", \"CUDA_VISIBLE_DEVICES\"=>\"\")\n    run(pipeline(cmd, stdin=devnull, stdout=joinpath(demo,\"out_demo.txt\"), stderr=joinpath(demo,\"err_demo.txt\")))\nend\nread(joinpath(demo, \"demo12_fmt.txt\"), String)\n"
+      ],
+      "execution_count": 0,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "\"A|100|nn=10.70|cv=0.000|dv=0.252|lg=5.379|ld=0.155|dr=0.941|df=0.058\\nA|300|nn=16.06|cv=0.000|dv=0.131|lg=4.517|ld=0.312|dr=0.843|df=0.035\\nA|700|nn=15.95|cv=0.001|dv=0.628|lg=4.106|ld=0.058|dr=0.977|df=0.030\\nA|1000|nn=18.17|cv=0.442|dv=0.649|lg=5.460|ld=0.062|dr=0.980|df=0.030\\nB|100|nn=11.23|cv=0.000|dv=0.236|lg=4.990|ld=0.151|dr=0.932|df=0.050\\nB|300|nn=16.75|cv=0.000|dv=0.196|lg=2.540|ld=0.216|dr=0.903|df=0.104\\nB|700|nn=17.95|cv=0.841|dv=0.799|lg=1.902|ld=0.389|dr=0.840|df=0.188\\nB|1000|nn=18.97|cv=0.995|dv=0.849|lg=1.601|ld=0.617|dr=0.776|df=0.276\\n\""
+          },
+          "metadata": {},
+          "execution_count": 2
+        }
+      ],
+      "metadata": {
+        "name": "Section name",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": true,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lr12-v27-3",
+      "cell_type": "code",
+      "source": [
+        "# Основная серия\nfunction series(folder)\n    path = mkpath(joinpath(W, folder))\n    if !all(f -> isfile(joinpath(path, f)), [\"results_v27.json\", \"A_s101.png\", \"B_s101.png\"])\n        cmd = addenv(Cmd(`$PY -u ../lr12_variant27.py`; dir=path), \"LAB_THREADS\"=>\"1\", \"CUDA_VISIBLE_DEVICES\"=>\"\",\n                     \"LR12_JULIA\"=>string(VERSION), \"LR12_ENGEE\"=>ENGEE_VERSION)\n        run(pipeline(cmd, stdin=devnull, stdout=joinpath(path,\"stdout.txt\"), stderr=joinpath(path,\"stderr.txt\")))\n    end\n    return read(joinpath(path,\"stdout.txt\"), String)\nend\nseries(\"main\")\n"
+      ],
+      "execution_count": 0,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "\"Начало A, seed 101\\nA 101 {'nn_psnr': 18.167922973632812, 'coverage': 0.4423828125, 'diversity': 0.6486194133758545, 'seconds': 221.9331901166588}\\nНачало B, seed 101\\nB 101 {'nn_psnr': 18.96536636352539, 'coverage': 0.9951171875, 'diversity': 0.8494755625724792, 'seconds': 2\"\u001b[93m\u001b[1m ⋯ 1376 bytes ⋯ \u001b[22m\u001b[39m\"0.980078125 0.47968750000000004 4.198014603773107 True\\ndiversity 0.7149149179458618 0.08179028741301066 0.8408886194229126 0.12597370147705078 1.540203677741469 False\\nseconds 211.09441595282405 7.336210783172567 221.32366010081023 10.22924414798618 1.394349814954814 False\\n\""
+          },
+          "metadata": {},
+          "execution_count": 3
+        }
+      ],
+      "metadata": {
+        "name": "Section name",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": true,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lr12-v27-4",
+      "cell_type": "code",
+      "source": [
+        "# Повтор в отдельном процессе\nseries(\"repeat\")\n"
+      ],
+      "execution_count": 0,
+      "outputs": [],
+      "metadata": {
+        "name": "Section name",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": true,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "lr12-v27-5",
+      "cell_type": "code",
+      "source": [
+        "# Образцы seed 101 и упаковка результатов\npack = \"\"\"\nfrom pathlib import Path\nfrom zipfile import ZipFile, ZIP_DEFLATED\nimport json\nfolders = [Path(name) for name in ('demo', 'main', 'repeat')]\nfor folder in folders[1:]:\n    result = json.loads((folder/'results_v27.json').read_text(encoding='utf-8'))\n    assert result['variant'] == 27 and len(result['per_seed']) == 10\nwith ZipFile('LR12_results.zip', 'w', ZIP_DEFLATED) as archive:\n    archive.write('environment.txt')\n    for folder in folders:\n        for path in sorted(folder.iterdir()):\n            if path.is_file():\n                archive.write(path)\nprint('LR12_results.zip')\n\"\"\"\nzip_status = read(Cmd(`$PY -c $pack`; dir=W), String)\nusing Images\ndisplay(vcat(load(joinpath(W,\"main\",\"A_s101.png\")), load(joinpath(W,\"main\",\"B_s101.png\"))))\nstrip(zip_status)\n"
+      ],
+      "execution_count": 0,
+      "outputs": [],
+      "metadata": {
+        "name": "Section name",
+        "engee": {
+          "isDisplay": true,
+          "isParagraph": false,
+          "isClosedParagraph": false,
+          "amountHideCellsInside": 0,
+          "codeOutputView": "col",
+          "codeOutputHidden": false,
+          "outputInfo": {
+            "isExpanded": false,
+            "scrollTop": 0
+          },
+          "maskInfo": {
+            "isMaskVisible": true,
+            "isEditorVisible": true,
+            "isAutoplayActive": false
+          }
+        }
+      }
+    }
+  ]
+}

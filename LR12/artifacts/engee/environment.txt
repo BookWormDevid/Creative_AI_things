@@ -1,0 +1,12 @@
+UTC 2026-12-11T15:25:01.339 | Julia 1.12.6 | Engee 26.11.2-H2
+Ядер 112 | ОЗУ, ГиБ 16.0
+lr12_variant27.py  af548601e5e8b615c279266611559f418f2d10ff79cde4c55c723bac3c1e612d
+lab07_lib.py  d84b83a878f55e95289d76a788dc9fa84d3249d0d33aa719d9db8d6792fd2698
+lab11_lib.py  88b6083ffa28bd26ce2c6f4e9c142babae7398eb89185636aaa3207dfe7f396b
+lab12_lib.py  917cf8e241f6d565fb730404def628bc694174fd547eccce2fd66046df7158b4
+demo_gan.py  f91864ac04208291d274eee14217f5d89291030cbc864eb73b5b0f2467535fe5
+Python 3.11.11 | torch 2.4.1+cpu | NumPy 2.1.3 | Pillow 11.1.0
+cpu | потоки PyTorch 1 | набор two_discs
+A = {'z': 32, 'gw': 1.0, 'bn': True, 'lr_g': 0.0002, 'lr_d': 0.001, 'beta1': 0.5, 'loss': 'nonsat', 'steps': 1000, 'batch': 64, 'n_critic': 3, 'smooth': 1.0, 'noise': 0.0, 'sn': False, 'gp': 10.0, 'drop': 0.0, 'n_train': 256}
+B = {'z': 32, 'gw': 1.0, 'bn': True, 'lr_g': 0.0002, 'lr_d': 0.001, 'beta1': 0.5, 'loss': 'nonsat', 'steps': 1000, 'batch': 64, 'n_critic': 3, 'smooth': 1.0, 'noise': 0.0, 'sn': True, 'gp': 10.0, 'drop': 0.0, 'n_train': 256}
+Проверка среды завершена.
